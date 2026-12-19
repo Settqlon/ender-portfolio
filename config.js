@@ -44,6 +44,18 @@ window.SITE_CONFIG = {
     "escríbeme_"
   ],
 
+  // Funciones / ideas en la nube de pensamiento de Tux en "proyectos"
+  tuxProjectThoughts: [
+    "def solve(x):",
+    "int main(void)",
+    "void loop() {}",
+    "SELECT * FROM",
+    "async fetch()",
+    "public void run()",
+    "f(x) => O(n)",
+    "docker up -d"
+  ],
+
   // Vista "conocimientos" — 4 grupos equilibrados estilo gestor de paquetes Linux
   skillsSubtitle: "Lenguajes, frameworks, bases de datos y herramientas con los que construyo. Haz clic en cualquiera para ver detalle.",
   skillCategories: [

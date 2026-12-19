@@ -8,6 +8,7 @@
   let currentView = "inicio";
   let currentTheme = "graphite";
   let greetingIndex = 0;
+  let thoughtIndex = 0;
   let callPhraseIndex = 0;
   let activeSkillFilter = "all";
   let selectedSkillName = null;
@@ -52,6 +53,7 @@
   const tuxWaveBubble = document.getElementById("tux-wave-bubble");
   const tuxTypeBtn = document.getElementById("tux-type-btn");
   const typingStatus = document.getElementById("typing-status");
+  const tuxThoughtBubble = document.getElementById("tux-thought-bubble");
   const tuxCallBtn = document.getElementById("tux-call-btn");
   const tuxCallBubble = document.getElementById("tux-call-bubble");
   const tuxReadBtn = document.getElementById("tux-read-btn");
@@ -600,11 +602,34 @@
     });
   }
 
+  function nextProjectThought() {
+    if (!tuxThoughtBubble) return;
+    const thoughts = cfg.tuxProjectThoughts && cfg.tuxProjectThoughts.length
+      ? cfg.tuxProjectThoughts
+      : ["def solve(x):"];
+    thoughtIndex = (thoughtIndex + 1) % thoughts.length;
+    tuxThoughtBubble.classList.add("is-fading");
+    setTimeout(() => {
+      tuxThoughtBubble.textContent = thoughts[thoughtIndex];
+      tuxThoughtBubble.classList.remove("is-fading");
+    }, 160);
+  }
+
   if (tuxTypeBtn) {
     tuxTypeBtn.addEventListener("click", () => {
       const turbo = tuxTypeBtn.classList.toggle("is-turbo");
       typingStatus.textContent = turbo ? "compilando rápido..." : "coding...";
+      nextProjectThought();
     });
+  }
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tuxThoughtBubble && !prefersReducedMotion) {
+    setInterval(() => {
+      if (currentView === "proyectos") {
+        nextProjectThought();
+      }
+    }, 3400);
   }
 
   if (tuxReadBtn) {
