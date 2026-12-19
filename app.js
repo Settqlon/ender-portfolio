@@ -8,6 +8,7 @@
   let currentView = "inicio";
   let currentTheme = "graphite";
   let greetingIndex = 0;
+  let readPhraseIndex = 0;
   let callPhraseIndex = 0;
   let activeSkillFilter = "all";
   let selectedSkillName = null;
@@ -51,6 +52,8 @@
   const typingStatus = document.getElementById("typing-status");
   const tuxCallBtn = document.getElementById("tux-call-btn");
   const tuxCallBubble = document.getElementById("tux-call-bubble");
+  const tuxReadBtn = document.getElementById("tux-read-btn");
+  const tuxReadBubble = document.getElementById("tux-read-bubble");
 
   const projectListEl = document.getElementById("project-list");
   const codeViewerEl = document.getElementById("code-viewer");
@@ -550,6 +553,20 @@
     tuxTypeBtn.addEventListener("click", () => {
       const turbo = tuxTypeBtn.classList.toggle("is-turbo");
       typingStatus.textContent = turbo ? "compilando rápido..." : "coding...";
+    });
+  }
+
+  if (tuxReadBtn) {
+    tuxReadBtn.addEventListener("click", () => {
+      const phrases = cfg.tuxReadPhrases && cfg.tuxReadPhrases.length
+        ? cfg.tuxReadPhrases
+        : ["man tux_"];
+      readPhraseIndex = (readPhraseIndex + 1) % phrases.length;
+      tuxReadBubble.textContent = phrases[readPhraseIndex];
+
+      tuxReadBtn.classList.remove("is-flipping");
+      void tuxReadBtn.offsetWidth;
+      tuxReadBtn.classList.add("is-flipping");
     });
   }
 

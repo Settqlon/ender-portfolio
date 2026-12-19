@@ -140,15 +140,82 @@
             </div>
           </article>
 
-          <!-- VISTA 2: CONOCIMIENTOS (visor estilo paquetes Linux) -->
+          <!-- VISTA 2: CONOCIMIENTOS (visor estilo paquetes Linux + Tux leyendo) -->
           <article class="view" id="view-conocimientos" data-view-panel="conocimientos" hidden>
             <div class="skills-header">
-              <div>
+              <div class="skills-intro">
                 <p class="cmd-line"><span class="prompt">$</span> pkg --list --installed</p>
                 <h2 class="section-title">Conocimientos</h2>
                 <p class="section-sub" id="skills-sub"></p>
+                <div class="skill-filters" id="skill-filters" role="tablist" aria-label="Filtrar conocimientos"></div>
               </div>
-              <div class="skill-filters" id="skill-filters" role="tablist" aria-label="Filtrar conocimientos"></div>
+
+              <button class="tux-read-card" id="tux-read-btn" type="button" aria-label="Tux leyendo un libro — haz clic para pasar página">
+                <span class="tux-read-bubble" id="tux-read-bubble">man tux_</span>
+                <svg class="tux-svg tux-read-svg" viewBox="0 0 185 168" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de Tux leyendo un libro">
+                  <!-- Sombra suave -->
+                  <ellipse cx="92" cy="156" rx="44" ry="6.5" fill="#080a0d" opacity="0.65" />
+
+                  <g class="tux-read-body">
+                    <!-- Patas -->
+                    <path d="M58 145 C50 147, 47 154, 55 156 C62 158, 77 157, 83 153 C86 150, 83 144, 76 143 Z" fill="#e59b22" />
+                    <path d="M56 152 C61 153, 67 153, 72 151" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M126 145 C134 147, 137 154, 129 156 C122 158, 107 157, 101 153 C98 150, 101 144, 108 143 Z" fill="#e59b22" />
+                    <path d="M128 152 C123 153, 117 153, 112 151" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+
+                    <!-- Cuerpo principal -->
+                    <path d="M92 18 C68 18, 57 35, 57 59 C57 74, 50 91, 50 113 C50 139, 68 152, 92 152 C116 152, 134 139, 134 113 C134 91, 127 74, 127 59 C127 35, 116 18, 92 18 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.6" />
+                    <path d="M74 26 C82 21, 97 21, 108 26" stroke="#53627a" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+                    <!-- Panza blanca -->
+                    <path d="M92 71 C74 71, 63 89, 63 113 C63 134, 75 146, 92 146 C109 146, 121 134, 121 113 C121 89, 110 71, 92 71 Z" fill="#e9edf2" />
+
+                    <!-- Ojos leyendo hacia abajo y recorriendo las líneas -->
+                    <g class="tux-read-eyes">
+                      <ellipse cx="80" cy="49" rx="8.6" ry="11.2" fill="#f4f6f9" />
+                      <ellipse cx="104" cy="49" rx="8.6" ry="11.2" fill="#f4f6f9" />
+                      <g class="tux-read-pupils">
+                        <ellipse cx="80.5" cy="52.5" rx="4.3" ry="5.4" fill="#111419" />
+                        <ellipse cx="104.5" cy="52.5" rx="4.3" ry="5.4" fill="#111419" />
+                        <circle cx="82" cy="50.5" r="1.5" fill="#ffffff" />
+                        <circle cx="106" cy="50.5" r="1.5" fill="#ffffff" />
+                      </g>
+                    </g>
+
+                    <!-- Pico -->
+                    <path d="M80 65 C85 73, 99 73, 104 65 C99 68.5, 85 68.5, 80 65 Z" fill="#c97d10" />
+                    <path d="M77 64 C80 56, 86.5 54, 92 54 C97.5 54, 104 56, 107 64 C101 68.5, 83 68.5, 77 64 Z" fill="#eb9f24" />
+                    <path d="M85 58.5 C89.5 57.2, 94.5 57.2, 98.5 58.5" stroke="#f7c86a" stroke-width="1.4" stroke-linecap="round" opacity="0.8" />
+
+                    <!-- Libro abierto -->
+                    <g class="tux-book">
+                      <!-- Tapa / cubierta del libro -->
+                      <path d="M48 92 L92 100 L136 92 L139 131 L92 139 L45 131 Z" fill="#2f3c4f" stroke="#627591" stroke-width="1.5" stroke-linejoin="round" />
+                      <!-- Página izquierda -->
+                      <path d="M51 94 L90 101 L90 135 L49 128 Z" fill="#e8edf4" stroke="#b9c4d4" stroke-width="1" stroke-linejoin="round" />
+                      <!-- Página derecha -->
+                      <path d="M133 94 L94 101 L94 135 L135 128 Z" fill="#dce3ee" stroke="#b9c4d4" stroke-width="1" stroke-linejoin="round" />
+                      <!-- Lomo central -->
+                      <line x1="92" y1="100" x2="92" y2="137" stroke="#5b6d87" stroke-width="2" />
+                      <!-- Líneas de texto en las páginas -->
+                      <line x1="57" y1="103" x2="83" y2="107.5" stroke="#7d8ba1" stroke-width="1.6" stroke-linecap="round" />
+                      <line x1="57" y1="110" x2="80" y2="114" stroke="#9aa6b8" stroke-width="1.4" stroke-linecap="round" />
+                      <line x1="57" y1="117" x2="83" y2="121.5" stroke="#9aa6b8" stroke-width="1.4" stroke-linecap="round" />
+                      <line x1="101" y1="107.5" x2="127" y2="103" stroke="#7ec699" stroke-width="1.7" stroke-linecap="round" />
+                      <line x1="101" y1="114" x2="124" y2="110" stroke="#9aa6b8" stroke-width="1.4" stroke-linecap="round" />
+                      <line x1="101" y1="121.5" x2="126" y2="117" stroke="#9aa6b8" stroke-width="1.4" stroke-linecap="round" />
+                      <!-- Hoja que pasa sutilmente -->
+                      <path class="book-flip-page" d="M92 101 L130 95 L132 127 L92 134 Z" fill="#f3f6fa" stroke="#c7d0de" stroke-width="1" />
+                      <!-- Separador de libro ámbar -->
+                      <path d="M94 135 L99 134 L99 146 L96.5 143.5 L94 146 Z" fill="#e59b22" />
+                    </g>
+
+                    <!-- Aletas sosteniendo el libro por ambos lados -->
+                    <path class="tux-hold-left" d="M52 88 C42 96, 40 112, 50 120 C56 124, 62 118, 59 110 C57 103, 55 95, 54 88 Z" fill="#1e242e" stroke="#4d5c74" stroke-width="1.5" />
+                    <path class="tux-hold-right" d="M132 88 C142 96, 144 112, 134 120 C128 124, 122 118, 125 110 C127 103, 129 95, 130 88 Z" fill="#1e242e" stroke="#4d5c74" stroke-width="1.5" />
+                  </g>
+                </svg>
+              </button>
             </div>
 
             <div class="skills-groups" id="skills-groups"></div>

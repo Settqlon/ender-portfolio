@@ -35,6 +35,15 @@ window.SITE_CONFIG = {
     "uptime: 100%"
   ],
 
+  // Mensajes de Tux leyendo al hacer clic sobre él en "conocimientos"
+  tuxReadPhrases: [
+    "man tux_",
+    "rtfm ✓",
+    "leyendo docs",
+    "K&R C",
+    "aprendiendo_"
+  ],
+
   // Mensajes de Tux llamando al hacer clic sobre él en "contacto"
   tuxCallPhrases: [
     "en línea_",

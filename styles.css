@@ -402,6 +402,7 @@ a {
 .tux-button:focus-visible,
 .tux-typing-card:focus-visible,
 .tux-call-card:focus-visible,
+.tux-read-card:focus-visible,
 .ws-btn:focus-visible,
 .action-link:focus-visible,
 .contact-copy:focus-visible,
@@ -492,17 +493,59 @@ a {
 
 .skills-header {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.skills-intro {
+  min-width: 0;
+  flex: 1;
 }
 
 .skill-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 14px;
+}
+
+.tux-read-card {
+  position: relative;
+  flex-shrink: 0;
+  padding: 22px 10px 4px;
+  background: rgba(13, 16, 20, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.tux-read-card:hover {
+  border-color: var(--border-strong);
+  background: rgba(13, 16, 20, 0.72);
+}
+
+.tux-read-bubble {
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-green);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tux-read-svg {
+  width: 138px;
+  height: auto;
+  display: block;
 }
 
 .filter-btn {
@@ -1446,6 +1489,80 @@ a.contact-val:hover {
   }
 }
 
+/* 4. Tux leyendo un libro */
+.tux-read-body {
+  transform-origin: 92px 152px;
+  animation: tuxBreathe 4s ease-in-out infinite;
+}
+
+.tux-read-eyes {
+  transform-origin: 92px 49px;
+  animation: tuxBlink 5.2s ease-in-out infinite;
+}
+
+.tux-read-pupils {
+  animation: bookEyeScan 3.8s ease-in-out infinite;
+}
+
+.book-flip-page {
+  transform-origin: 92px 117px;
+  opacity: 0;
+  animation: pageTurn 5.6s ease-in-out infinite;
+}
+
+.tux-read-card.is-flipping .book-flip-page {
+  animation: pageTurnNow 0.65s ease-in-out 1;
+}
+
+@keyframes bookEyeScan {
+  0%, 100% {
+    transform: translateX(-1.6px);
+  }
+  45% {
+    transform: translateX(1.8px);
+  }
+  55% {
+    transform: translateX(-1.6px);
+  }
+  90% {
+    transform: translateX(1.4px);
+  }
+}
+
+@keyframes pageTurn {
+  0%, 78%, 100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  82% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  90% {
+    opacity: 0.9;
+    transform: scaleX(-0.95);
+  }
+  96% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes pageTurnNow {
+  0% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  65% {
+    opacity: 0.92;
+    transform: scaleX(-0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+
 /* ==========================================================================
    Responsive & Accesibilidad
    ========================================================================== */
@@ -1476,7 +1593,8 @@ a.contact-val:hover {
     align-items: flex-start;
   }
 
-  .tux-call-card {
+  .tux-call-card,
+  .tux-read-card {
     align-self: stretch;
     display: flex;
     justify-content: center;
