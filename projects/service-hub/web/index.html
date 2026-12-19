@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>service-hub — Monitor de APIs</title>
+  <style>
+    :root {
+      --bg: #0d1014;
+      --panel: #151921;
+      --row: #1b212c;
+      --border: #2a3342;
+      --text: #e6eaf0;
+      --muted: #8b97aa;
+      --green: #7ec699;
+      --amber: #e59b22;
+      --red: #e06c75;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .win {
+      width: 100%;
+      max-width: 680px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #11151b;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .bar a { color: var(--amber); text-decoration: none; }
+    .body { padding: 22px; }
+    h1 { margin: 0 0 6px; font-size: 1.15rem; }
+    p { margin: 0 0 18px; font-size: 0.82rem; color: var(--muted); }
+    .controls { display: flex; gap: 10px; margin-bottom: 18px; }
+    input {
+      flex: 1;
+      padding: 8px 12px;
+      background: var(--row);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+    button {
+      padding: 8px 14px;
+      background: var(--row);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--amber); }
+    ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .badge { padding: 2px 8px; border-radius: 4px; font-size: 0.74rem; border: 1px solid var(--border); }
+    .ok { color: var(--green); border-color: rgba(126, 198, 153, 0.4); }
+    .warn { color: var(--amber); border-color: rgba(229, 155, 34, 0.4); }
+    .err { color: var(--red); border-color: rgba(224, 108, 117, 0.4); }
+    .ms { color: var(--muted); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main class="win">
+    <header class="bar">
+      <span>service-hub · Java + JS</span>
+      <a href="../../../index.html#proyectos">← volver al portafolio</a>
+    </header>
+    <section class="body">
+      <h1>Monitor ligero de endpoints</h1>
+      <p>Prueba endpoints locales o simula respuestas HTTP y latencia en tiempo real.</p>
+      <form class="controls" id="probe-form">
+        <input id="endpoint-input" type="text" value="../../../config.js" aria-label="URL a consultar" />
+        <button type="submit">probar</button>
+        <button type="button" id="sim-btn">simular lote</button>
+      </form>
+      <ul id="results"></ul>
+    </section>
+  </main>
+  <script src="monitor.js"></script>
+</body>
+</html>

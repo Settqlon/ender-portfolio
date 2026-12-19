@@ -1,0 +1,17 @@
+services:
+  pulse-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/pulse.db
+    volumes:
+      - pulse_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  pulse_data:

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.db
+
+# C / C++
+*.o
+projects/sys-scan/sys-scan
+
+# Java
+*.class
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

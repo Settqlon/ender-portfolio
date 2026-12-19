@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~/dev — Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop">
+    <!-- Barra superior minimalista tipo Waybar / Polybar -->
+    <header class="topbar" aria-label="Barra de estado">
+      <nav class="workspaces" aria-label="Secciones">
+        <button class="ws-btn is-active" data-view="inicio" aria-pressed="true">
+          <span class="ws-idx">1</span><span>inicio</span>
+        </button>
+        <button class="ws-btn" data-view="conocimientos" aria-pressed="false">
+          <span class="ws-idx">2</span><span>conocimientos</span>
+        </button>
+        <button class="ws-btn" data-view="proyectos" aria-pressed="false">
+          <span class="ws-idx">3</span><span>proyectos</span>
+        </button>
+        <button class="ws-btn" data-view="contacto" aria-pressed="false">
+          <span class="ws-idx">4</span><span>contacto</span>
+        </button>
+      </nav>
+      <div class="topbar-meta">
+        <span class="meta-pill" id="meta-kernel">linux · x86_64</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <time class="meta-clock" id="clock" datetime="">00:00</time>
+      </div>
+    </header>
+
+    <!-- Ventana única estilo tiling WM -->
+    <main class="stage">
+      <section class="window" aria-label="Ventana principal">
+        <div class="window-bar">
+          <div class="window-title">
+            <span class="prompt-dot" aria-hidden="true"></span>
+            <span id="window-path">dev@linux: ~/inicio</span>
+          </div>
+          <div class="window-hints" aria-hidden="true">
+            <span>[1-4] navegar</span>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <!-- VISTA 1: INICIO (Tux saludando) -->
+          <article class="view is-active" id="view-inicio" data-view-panel="inicio">
+            <div class="intro-grid">
+              <div class="intro-copy">
+                <p class="cmd-line"><span class="prompt">$</span> whoami</p>
+                <h1 class="hero-name" id="profile-name">Tu Nombre</h1>
+                <p class="hero-role" id="profile-role">Desarrollador de software</p>
+                <p class="hero-bio" id="profile-bio"></p>
+
+                <dl class="sys-specs" id="sys-specs"></dl>
+
+                <div class="quick-actions">
+                  <button class="action-link" data-jump="conocimientos">conocimientos <span aria-hidden="true">→</span></button>
+                  <button class="action-link is-muted" data-jump="proyectos">proyectos</button>
+                  <button class="action-link is-muted" data-jump="contacto">contacto</button>
+                </div>
+              </div>
+
+              <div class="tux-slot">
+                <button class="tux-button" id="tux-wave-btn" type="button" aria-label="Tux saludando — haz clic para saludar de nuevo">
+                  <span class="tux-bubble" id="tux-wave-bubble">hola_</span>
+                  <svg class="tux-svg tux-wave-svg" viewBox="0 0 180 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de Tux saludando">
+                    <!-- Sombra suave -->
+                    <ellipse cx="90" cy="176" rx="46" ry="7" fill="#080a0d" opacity="0.65" />
+
+                    <g class="tux-breathe">
+                      <!-- Patas -->
+                      <g class="tux-feet">
+                        <!-- Pata izquierda -->
+                        <path d="M55 164 C47 166, 44 173, 52 175 C59 177, 74 176, 80 172 C83 169, 80 163, 73 162 Z" fill="#e59b22" />
+                        <path d="M53 171 C58 172, 64 172, 69 170" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- Pata derecha -->
+                        <path d="M125 164 C133 166, 136 173, 128 175 C121 177, 106 176, 100 172 C97 169, 100 163, 107 162 Z" fill="#e59b22" />
+                        <path d="M127 171 C122 172, 116 172, 111 170" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+                      </g>
+
+                      <!-- Aleta izquierda (en reposo) -->
+                      <path class="tux-wing-rest" d="M52 95 C38 103, 33 125, 41 138 C45 143, 52 141, 55 131 C57 121, 58 108, 56 96 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.5" />
+
+                      <!-- Aleta derecha (saludando) -->
+                      <g class="tux-wing-wave">
+                        <path d="M126 97 C141 86, 152 67, 149 54 C147 47, 138 48, 133 58 C128 69, 125 81, 121 91 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.5" />
+                        <!-- Brillo sutil en aleta -->
+                        <path d="M144 57 C142 66, 137 76, 131 84" stroke="#53627a" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+                      </g>
+
+                      <!-- Cuerpo principal -->
+                      <path d="M90 22 C65 22, 54 41, 54 67 C54 83, 47 101, 47 125 C47 154, 65 169, 90 169 C115 169, 133 154, 133 125 C133 101, 126 83, 126 67 C126 41, 115 22, 90 22 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.6" />
+
+                      <!-- Brillo suave en la cabeza -->
+                      <path d="M72 31 C80 26, 95 25, 106 30" stroke="#3b4556" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+                      <!-- Panza blanca clásica -->
+                      <path d="M90 79 C71 79, 60 99, 60 125 C60 148, 72 162, 90 162 C108 162, 120 148, 120 125 C120 99, 109 79, 90 79 Z" fill="#e9edf2" />
+                      <!-- Sombra sutil inferior de la panza -->
+                      <path d="M64 137 C69 152, 78 160, 90 160 C102 160, 111 152, 116 137 C110 149, 101 154, 90 154 C79 154, 70 149, 64 137 Z" fill="#cfd6e0" opacity="0.65" />
+
+                      <!-- Ojos con parpadeo -->
+                      <g class="tux-eyes">
+                        <ellipse cx="77" cy="56" rx="9" ry="12" fill="#f4f6f9" />
+                        <ellipse cx="103" cy="56" rx="9" ry="12" fill="#f4f6f9" />
+                        <ellipse cx="79" cy="57" rx="4.6" ry="6.2" fill="#111419" />
+                        <ellipse cx="101" cy="57" rx="4.6" ry="6.2" fill="#111419" />
+                        <circle cx="80.6" cy="54.2" r="1.8" fill="#ffffff" />
+                        <circle cx="102.6" cy="54.2" r="1.8" fill="#ffffff" />
+                      </g>
+
+                      <!-- Pico clásico Tux -->
+                      <g class="tux-beak">
+                        <!-- Parte inferior del pico -->
+                        <path d="M77 72 C82 81, 98 81, 103 72 C98 76, 82 76, 77 72 Z" fill="#c97d10" />
+                        <!-- Parte superior del pico -->
+                        <path d="M74 71 C77 63, 84 61, 90 61 C96 61, 103 63, 106 71 C100 76, 80 76, 74 71 Z" fill="#eb9f24" />
+                        <!-- Brillo en el pico -->
+                        <path d="M82 65 C87 63.5, 93 63.5, 97 65" stroke="#f7c86a" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                      </g>
+                    </g>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="stack-bar">
+              <span class="stack-label">stack</span>
+              <ul class="stack-list" id="stack-list"></ul>
+            </div>
+          </article>
+
+          <!-- VISTA 2: CONOCIMIENTOS (visor estilo paquetes Linux) -->
+          <article class="view" id="view-conocimientos" data-view-panel="conocimientos" hidden>
+            <div class="skills-header">
+              <div>
+                <p class="cmd-line"><span class="prompt">$</span> pkg --list --installed</p>
+                <h2 class="section-title">Conocimientos</h2>
+                <p class="section-sub" id="skills-sub"></p>
+              </div>
+              <div class="skill-filters" id="skill-filters" role="tablist" aria-label="Filtrar conocimientos"></div>
+            </div>
+
+            <div class="skills-groups" id="skills-groups"></div>
+
+            <!-- Inspector discreto estilo man/pkg info -->
+            <div class="skill-inspector" id="skill-inspector" aria-live="polite">
+              <div class="inspector-top">
+                <span class="inspector-cmd"><span class="prompt">$</span> info <strong id="inspector-name">python</strong></span>
+                <span class="inspector-cat" id="inspector-cat">lenguajes</span>
+              </div>
+              <p class="inspector-desc" id="inspector-desc"></p>
+            </div>
+          </article>
+
+          <!-- VISTA 3: PROYECTOS (Tux tecleando) -->
+          <article class="view" id="view-proyectos" data-view-panel="proyectos" hidden>
+            <div class="projects-header">
+              <div>
+                <p class="cmd-line"><span class="prompt">$</span> ls -la ~/proyectos</p>
+                <h2 class="section-title">Proyectos</h2>
+                <p class="section-sub" id="projects-sub">Selección corta de lo que construyo y mantengo.</p>
+              </div>
+
+              <!-- Tux tecleando en su escritorio Linux -->
+              <button class="tux-typing-card" id="tux-type-btn" type="button" aria-label="Tux tecleando en su terminal — haz clic para cambiar velocidad">
+                <svg class="tux-svg tux-typing-svg" viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de Tux tecleando en una terminal Linux">
+                  <!-- Resplandor suave de la pantalla -->
+                  <ellipse cx="182" cy="128" rx="42" ry="12" fill="#7ec699" opacity="0.09" />
+
+                  <!-- Cuerpo de Tux detrás del escritorio -->
+                  <g class="tux-type-body">
+                    <!-- Silueta espalda/cabeza -->
+                    <path d="M84 22 C61 22, 51 39, 51 64 C51 79, 45 96, 46 124 L122 124 C123 96, 117 79, 117 64 C117 39, 107 22, 84 22 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.6" />
+                    <path d="M68 30 C76 25, 90 25, 100 30" stroke="#3b4556" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+
+                    <!-- Panza visible sobre el escritorio -->
+                    <path d="M84 76 C68 76, 58 94, 58 124 L110 124 C110 94, 100 76, 84 76 Z" fill="#e9edf2" />
+
+                    <!-- Ojos concentrados mirando ligeramente hacia el monitor -->
+                    <g class="tux-type-eyes">
+                      <ellipse cx="74" cy="54" rx="8.2" ry="10.8" fill="#f4f6f9" />
+                      <ellipse cx="98" cy="54" rx="8.2" ry="10.8" fill="#f4f6f9" />
+                      <g class="tux-pupils-scan">
+                        <ellipse cx="77" cy="55" rx="4.1" ry="5.5" fill="#111419" />
+                        <ellipse cx="101" cy="55" rx="4.1" ry="5.5" fill="#111419" />
+                        <circle cx="78.4" cy="52.6" r="1.5" fill="#ffffff" />
+                        <circle cx="102.4" cy="52.6" r="1.5" fill="#ffffff" />
+                      </g>
+                    </g>
+
+                    <!-- Pico -->
+                    <path d="M74 68 C78 75, 92 75, 96 68 C91 71.5, 79 71.5, 74 68 Z" fill="#c97d10" />
+                    <path d="M71 67 C74 60, 80 58, 85 58 C91 58, 97 60, 99 67 C93 71.5, 77 71.5, 71 67 Z" fill="#eb9f24" />
+                  </g>
+
+                  <!-- Monitor compacto estilo terminal Linux -->
+                  <g class="mini-monitor">
+                    <!-- Base y soporte -->
+                    <rect x="180" y="122" width="12" height="14" rx="2" fill="#272e3a" />
+                    <rect x="166" y="133" width="40" height="4" rx="2" fill="#323b4a" />
+                    <!-- Marco del monitor -->
+                    <rect x="142" y="64" width="84" height="60" rx="6" fill="#1a1f27" stroke="#343d4c" stroke-width="1.6" />
+                    <!-- Pantalla -->
+                    <rect x="147" y="69" width="74" height="49" rx="3" fill="#0d1015" />
+                    <!-- Líneas de código animadas en pantalla -->
+                    <rect class="code-line l1" x="153" y="77" width="26" height="3" rx="1.5" fill="#7ec699" />
+                    <rect class="code-line l2" x="153" y="85" width="44" height="3" rx="1.5" fill="#5e6b7e" />
+                    <rect class="code-line l3" x="159" y="93" width="32" height="3" rx="1.5" fill="#e59b22" />
+                    <rect class="code-line l4" x="153" y="101" width="22" height="3" rx="1.5" fill="#5e6b7e" />
+                    <!-- Cursor parpadeante -->
+                    <rect class="screen-cursor" x="179" y="100" width="5" height="5" rx="1" fill="#7ec699" />
+                    <!-- LED de encendido -->
+                    <circle cx="217" cy="121" r="1.4" fill="#7ec699" opacity="0.85" />
+                  </g>
+
+                  <!-- Superficie del escritorio -->
+                  <rect x="14" y="136" width="212" height="8" rx="3" fill="#232933" stroke="#313947" stroke-width="1.2" />
+                  <rect x="18" y="144" width="204" height="4" rx="2" fill="#0b0d11" opacity="0.6" />
+
+                  <!-- Teclado mecánico minimalista -->
+                  <g class="mini-keyboard">
+                    <rect x="44" y="126" width="84" height="10" rx="3" fill="#2d3544" stroke="#4a566b" stroke-width="1.3" />
+                    <!-- Teclas -->
+                    <rect class="key k1" x="50" y="123" width="9" height="4" rx="1" fill="#5b6880" />
+                    <rect class="key k2" x="61" y="123" width="9" height="4" rx="1" fill="#5b6880" />
+                    <rect class="key k3" x="72" y="123" width="22" height="4" rx="1" fill="#5b6880" />
+                    <rect class="key k4" x="96" y="123" width="9" height="4" rx="1" fill="#5b6880" />
+                    <rect class="key k5" x="107" y="123" width="12" height="4" rx="1" fill="#e59b22" opacity="0.95" />
+                  </g>
+
+                  <!-- Aletas tecleando (encima del teclado) -->
+                  <g class="tux-paw-left">
+                    <path d="M51 96 C46 108, 49 120, 62 125 C69 127, 73 123, 70 117 C65 111, 61 103, 58 95 Z" fill="#1e242e" stroke="#53627a" stroke-width="1.5" />
+                  </g>
+                  <g class="tux-paw-right">
+                    <path d="M117 96 C122 108, 118 120, 105 125 C98 127, 94 123, 97 117 C102 111, 106 103, 109 95 Z" fill="#1e242e" stroke="#53627a" stroke-width="1.5" />
+                  </g>
+                </svg>
+                <span class="typing-status" id="typing-status">coding...</span>
+              </button>
+            </div>
+
+            <ul class="project-list" id="project-list"></ul>
+
+            <!-- Visor integrado de archivos del proyecto -->
+            <section class="code-viewer" id="code-viewer" hidden aria-label="Visor de código del proyecto">
+              <div class="viewer-bar">
+                <div class="viewer-meta">
+                  <button type="button" class="viewer-back" id="viewer-back">← volver</button>
+                  <span class="viewer-path" id="viewer-path">projects/</span>
+                </div>
+                <button type="button" class="viewer-copy" id="viewer-copy">copiar</button>
+              </div>
+              <div class="viewer-tabs" id="viewer-tabs" role="tablist" aria-label="Archivos del proyecto"></div>
+              <pre class="viewer-code"><code id="viewer-content"></code></pre>
+            </section>
+          </article>
+
+          <!-- VISTA 3: CONTACTO (ultra limpio y tranquilo) -->
+          <article class="view" id="view-contacto" data-view-panel="contacto" hidden>
+            <p class="cmd-line"><span class="prompt">$</span> cat contacto.txt</p>
+            <h2 class="section-title">Contacto</h2>
+            <p class="contact-note" id="contact-note"></p>
+
+            <ul class="contact-list" id="contact-list"></ul>
+          </article>
+        </div>
+
+        <!-- Salida discreta de comandos opcionales -->
+        <div class="cmd-output" id="cmd-output" hidden aria-live="polite"></div>
+
+        <!-- Barra de terminal interactiva opcional -->
+        <form class="terminal-bar" id="terminal-form" autocomplete="off">
+          <label class="terminal-prompt" for="terminal-input">
+            <span class="prompt-user" id="prompt-user">dev</span><span class="prompt-sep">:</span><span class="prompt-dir" id="prompt-dir">~</span><span class="prompt-sign">$</span>
+          </label>
+          <input
+            id="terminal-input"
+            class="terminal-input"
+            type="text"
+            spellcheck="false"
+            placeholder="escribe 'help', 'conocimientos', 'info docker' o usa [1-4]..."
+            aria-label="Terminal de navegación"
+          />
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
