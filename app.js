@@ -3,7 +3,10 @@
   if (!cfg) return;
 
   const VIEWS = ["inicio", "conocimientos", "proyectos", "contacto"];
+  const THEMES = ["graphite", "gruvbox", "nord"];
+  const THEME_STORAGE_KEY = "ender_portfolio_theme";
   let currentView = "inicio";
+  let currentTheme = "graphite";
   let greetingIndex = 0;
   let activeSkillFilter = "all";
   let selectedSkillName = null;
@@ -28,6 +31,8 @@
   const promptDirEl = document.getElementById("prompt-dir");
   const kernelEl = document.getElementById("meta-kernel");
   const clockEl = document.getElementById("clock");
+  const themeBtn = document.getElementById("theme-btn");
+  const themeLabelEl = document.getElementById("theme-label");
 
   const skillFiltersEl = document.getElementById("skill-filters");
   const skillsGroupsEl = document.getElementById("skills-groups");
@@ -48,6 +53,7 @@
   const codeViewerEl = document.getElementById("code-viewer");
   const viewerBackBtn = document.getElementById("viewer-back");
   const viewerCopyBtn = document.getElementById("viewer-copy");
+  const viewerGhLink = document.getElementById("viewer-gh");
   const viewerPathEl = document.getElementById("viewer-path");
   const viewerTabsEl = document.getElementById("viewer-tabs");
   const viewerContentEl = document.getElementById("viewer-content");
@@ -357,6 +363,15 @@
     viewerContentEl.textContent = "cargando...";
     currentViewerText = "";
 
+    if (viewerGhLink) {
+      if (cfg.githubRepo) {
+        viewerGhLink.href = `https://github.com/${cfg.githubRepo}/blob/main/${fullPath}`;
+        viewerGhLink.hidden = false;
+      } else {
+        viewerGhLink.hidden = true;
+      }
+    }
+
     viewerTabsEl.querySelectorAll(".viewer-tab").forEach((tab) => {
       const active = tab.dataset.file === filePath;
       tab.classList.toggle("is-active", active);
@@ -413,6 +428,32 @@
       } catch {
         viewerCopyBtn.textContent = "error";
       }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2c. Selector de paleta oscura estilo Linux (graphite / gruvbox / nord)
+  // ---------------------------------------------------------------------------
+  function setTheme(name) {
+    const next = THEMES.includes(name) ? name : "graphite";
+    currentTheme = next;
+    if (next === "graphite") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", next);
+    }
+    if (themeLabelEl) themeLabelEl.textContent = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // ignora si el almacenamiento está restringido
+    }
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const idx = THEMES.indexOf(currentTheme);
+      setTheme(THEMES[(idx + 1) % THEMES.length]);
     });
   }
 
@@ -547,12 +588,55 @@
         `<span class="out-green">comandos disponibles:</span>\n` +
         `  <span class="out-accent">inicio</span>         ir a inicio (Tux saludando)\n` +
         `  <span class="out-accent">conocimientos</span>  ver lenguajes, frameworks y Docker\n` +
-        `  <span class="out-accent">proyectos</span>      ver proyectos (Tux tecleando)\n` +
+        `  <span class="out-accent">proyectos</span>      ver proyectos y visor de código (Tux tecleando)\n` +
+        `  <span class="out-accent">demos</span>          listar las 4 demos interactivas\n` +
+        `  <span class="out-accent">info &lt;tech&gt;</span>    detalle de una tecnología (ej. info c, info java, info docker)\n` +
+        `  <span class="out-accent">theme [paleta]</span> cambiar paleta oscura (graphite | gruvbox | nord)\n` +
+        `  <span class="out-accent">neofetch</span>       resumen del sistema\n` +
         `  <span class="out-accent">contacto</span>       abrir enlaces de contacto\n` +
-        `  <span class="out-accent">info &lt;tech&gt;</span>    detalle de una tecnología (ej. info c++, info docker)\n` +
-        `  <span class="out-accent">whoami</span>         resumen rápido\n` +
         `  <span class="out-accent">clear</span>          limpiar esta salida`
       );
+      return;
+    }
+
+    if (cmd === "demos") {
+      const lines = cfg.projects
+        .filter((p) => p.demoUrl)
+        .map((p) => `  <span class="out-accent">${escapeHtml(p.name)}</span> → ${escapeHtml(p.demoUrl)}`)
+        .join("\n");
+      showOutput(
+        `<span class="out-green">demos interactivas listas (ábrelas desde proyectos o con 'demo &lt;nombre&gt;'):</span>\n${lines}`
+      );
+      return;
+    }
+
+    if (cmd.startsWith("demo ")) {
+      const target = raw.slice(5).trim().toLowerCase();
+      const match = cfg.projects.find((p) => p.name.toLowerCase().includes(target));
+      if (match && match.demoUrl) {
+        window.location.href = match.demoUrl;
+        return;
+      }
+      showOutput(
+        `demo: no encontré '${escapeHtml(target)}'. Prueba: <span class="out-accent">demo desk-manager</span>, <span class="out-accent">demo pulse-api</span>, <span class="out-accent">demo sys-scan</span> o <span class="out-accent">demo service-hub</span>.`
+      );
+      return;
+    }
+
+    if (cmd === "theme" || cmd.startsWith("theme ")) {
+      const arg = cmd.slice(5).trim();
+      if (!arg) {
+        const next = THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length];
+        setTheme(next);
+        showOutput(`paleta cambiada a <span class="out-accent">${next}</span> (disponibles: ${THEMES.join(" · ")})`);
+        return;
+      }
+      if (THEMES.includes(arg)) {
+        setTheme(arg);
+        showOutput(`paleta activa: <span class="out-accent">${arg}</span>`);
+      } else {
+        showOutput(`theme: paleta desconocida '${escapeHtml(arg)}'. Usa: <span class="out-accent">${THEMES.join(" | ")}</span>`);
+      }
       return;
     }
 
@@ -619,7 +703,10 @@
         .map((s) => `  <span class="out-accent">${escapeHtml(s.key)}:</span> ${escapeHtml(s.value)}`)
         .join("\n");
       showOutput(
-        `<span class="out-green">${escapeHtml(cfg.handle)}@${escapeHtml(cfg.host)}</span> (Tux está activo)\n${specsText}`
+        `<span class="out-green">   .--.     ${escapeHtml(cfg.handle)}@${escapeHtml(cfg.host)}</span>\n` +
+        `<span class="out-green">  |o_o |</span>    paleta: <span class="out-accent">${escapeHtml(currentTheme)}</span>\n` +
+        `<span class="out-green">  |:_/ |</span>    proyectos: ${cfg.projects.length} (todos con demo)\n` +
+        `${specsText}`
       );
       return;
     }
@@ -641,6 +728,13 @@
   }
 
   // Inicializar
+  let savedTheme = "graphite";
+  try {
+    savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "graphite";
+  } catch {
+    savedTheme = "graphite";
+  }
+  setTheme(savedTheme);
   hydrateProfile();
   updateClock();
   setInterval(updateClock, 15000);

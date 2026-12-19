@@ -1,26 +1,20 @@
 # Portafolio de Ender Colmenares (`Settqlon`)
 
-Página web personal minimalista con estética Linux en modo oscuro (HTML, CSS y JS puros), con ilustraciones SVG animadas de Tux y 4 proyectos reales incluidos en el mismo repositorio.
+**Sitio en vivo:** https://settqlon.github.io/ender-portfolio/
 
-## Contenido del repositorio
+Página web personal minimalista con estética Linux en modo oscuro (HTML, CSS y JS puros), con ilustraciones SVG animadas de Tux, visor de código integrado, selector de paletas Linux (`graphite`, `gruvbox`, `nord`) y **4 proyectos reales con demos interactivas**.
 
-- `index.html`, `styles.css`, `app.js`, `config.js` — Portafolio interactivo con 4 vistas (`inicio`, `conocimientos`, `proyectos`, `contacto`), visor de código integrado y barra de terminal opcional.
-- `projects/desk-manager/` — App de escritorio en **Python + Tkinter + SQLite** con pruebas unitarias.
-- `projects/pulse-api/` — **API REST** en Python + SQLite con **Dockerfile** y **Docker Compose**.
-- `projects/sys-scan/` — Utilidad CLI para Linux en **C + C++17 + Makefile**.
-- `projects/service-hub/` — Sonda HTTP en **Java 11+** y panel web interactivo en **JavaScript**.
+## Proyectos y demos en vivo
 
-## Vista local
+| Proyecto | Tecnologías | Demo interactiva |
+| :--- | :--- | :--- |
+| [`desk-manager`](projects/desk-manager/) | Python, Tkinter, SQLite | [Abrir demo](https://settqlon.github.io/ender-portfolio/projects/desk-manager/demo/) |
+| [`pulse-api`](projects/pulse-api/) | Python, APIs REST, SQLite, Docker | [Abrir demo](https://settqlon.github.io/ender-portfolio/projects/pulse-api/demo/) |
+| [`sys-scan`](projects/sys-scan/) | C, C++17, Linux `/proc`, Makefile | [Abrir demo](https://settqlon.github.io/ender-portfolio/projects/sys-scan/demo/) |
+| [`service-hub`](projects/service-hub/) | Java 11, JavaScript, REST | [Abrir demo](https://settqlon.github.io/ender-portfolio/projects/service-hub/web/) |
+
+## Ejecutar en local
 
 ```bash
 python3 -m http.server 4173
 ```
-
-## Subir a GitHub (`Settqlon`) y activar GitHub Pages
-
-```bash
-gh auth login -h github.com
-gh repo create Settqlon/ender-portfolio --public --source=. --remote=origin --push
-```
-
-Luego en GitHub: **Settings → Pages → Deploy from a branch** (`main` / `/ (root)`).

@@ -7,6 +7,7 @@ window.SITE_CONFIG = {
   handle: "ender",
   host: "linux",
   kernelLabel: "linux · x86_64",
+  githubRepo: "Settqlon/ender-portfolio",
 
   // Datos principales de la vista "inicio"
   name: "Ender Colmenares",
@@ -203,8 +204,8 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Vista "proyectos" — todos tienen código real dentro de projects/
-  projectsSubtitle: "Proyectos reales incluidos en este repositorio. Haz clic en 'ver código' para inspeccionar sus archivos.",
+  // Vista "proyectos" — código real + demo interactiva en cada uno
+  projectsSubtitle: "Proyectos reales incluidos en este repositorio: puedes probar la demo en vivo o abrir su código aquí mismo.",
   projects: [
     {
       name: "desk-manager",
@@ -212,7 +213,7 @@ window.SITE_CONFIG = {
       tags: ["Python", "Tkinter", "SQLite"],
       folder: "projects/desk-manager",
       files: ["README.md", "db.py", "app.py", "test_db.py"],
-      demoUrl: ""
+      demoUrl: "projects/desk-manager/demo/index.html"
     },
     {
       name: "pulse-api",
@@ -220,7 +221,7 @@ window.SITE_CONFIG = {
       tags: ["Python", "APIs REST", "SQL", "Docker"],
       folder: "projects/pulse-api",
       files: ["README.md", "server.py", "Dockerfile", "docker-compose.yml", "test_api.py"],
-      demoUrl: ""
+      demoUrl: "projects/pulse-api/demo/index.html"
     },
     {
       name: "sys-scan",
@@ -228,7 +229,7 @@ window.SITE_CONFIG = {
       tags: ["C", "C++", "Linux", "Make"],
       folder: "projects/sys-scan",
       files: ["README.md", "Makefile", "src/sysinfo.h", "src/sysinfo.c", "src/main.cpp"],
-      demoUrl: ""
+      demoUrl: "projects/sys-scan/demo/index.html"
     },
     {
       name: "service-hub",

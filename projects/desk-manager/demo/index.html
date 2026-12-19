@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>desk-manager — Demo interactiva (Tkinter + SQLite)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1014;
+      --win: #151921;
+      --bar: #11151b;
+      --elev: #1b212c;
+      --border: #2a3342;
+      --text: #e6eaf0;
+      --muted: #8b97aa;
+      --green: #7ec699;
+      --amber: #e59b22;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #354052 transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      background-image: radial-gradient(rgba(152, 163, 179, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .win {
+      width: 100%;
+      max-width: 760px;
+      background: var(--win);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 18px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .bar a { color: var(--amber); text-decoration: none; }
+    .bar a:hover { text-decoration: underline; }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 8px;
+    }
+    .form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    input, select, button {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    input[type="text"] { flex: 1; min-width: 210px; }
+    select { color: var(--amber); }
+    button { cursor: pointer; transition: border-color 140ms ease; }
+    button:hover { border-color: var(--amber); }
+    .btn-add { color: var(--green); }
+    .table-wrap { min-height: 210px; max-height: 270px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th {
+      text-align: left;
+      padding: 9px 14px;
+      background: var(--bar);
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(42, 51, 66, 0.65);
+      cursor: pointer;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+    tr.is-selected td { background: #232c3b; }
+    tr.is-done .col-title { color: var(--muted); text-decoration: line-through; }
+    .col-state { color: var(--green); width: 64px; }
+    .col-cat { color: var(--amber); width: 110px; }
+    .col-date { color: var(--muted); width: 145px; font-size: 0.74rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 18px;
+      background: var(--bar);
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
+    .stats { color: var(--green); }
+    .sql-log {
+      padding: 12px 18px;
+      background: #0f1319;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .sql-log strong { color: var(--amber); font-weight: 500; }
+    .sql-line { margin-top: 4px; color: var(--text); word-break: break-word; }
+  </style>
+</head>
+<body>
+  <main class="win">
+    <header class="bar">
+      <span><span class="dot"></span>desk-manager — demo Tkinter + SQLite</span>
+      <a href="../../../index.html#proyectos">← volver al portafolio</a>
+    </header>
+
+    <form class="form" id="add-form" autocomplete="off">
+      <input id="title-input" type="text" placeholder="Nuevo registro (ej. Optimizar consulta SQL)..." required />
+      <select id="cat-select" aria-label="Categoría">
+        <option value="backend">backend</option>
+        <option value="linux">linux</option>
+        <option value="sql">sql</option>
+        <option value="c++">c++</option>
+        <option value="docker">docker</option>
+      </select>
+      <button type="submit" class="btn-add">+ agregar</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>estado</th>
+            <th>registro</th>
+            <th>categoría</th>
+            <th>creado (UTC)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button type="button" id="toggle-btn">completar / reabrir</button>
+        <button type="button" id="delete-btn" style="color: var(--amber);">eliminar</button>
+        <label><input type="checkbox" id="pending-only" /> solo pendientes</label>
+      </div>
+      <span class="stats" id="stats"></span>
+    </div>
+
+    <div class="sql-log" aria-live="polite">
+      <strong>sqlite3 &gt;</strong> última consulta ejecutada:
+      <div class="sql-line" id="sql-line">SELECT id, title, category, done, created_at FROM records ORDER BY done ASC, id DESC;</div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "ender_desk_manager_records_v1";
+      const defaults = [
+        { id: 1, title: "Empaquetar pulse-api con Docker Compose", category: "docker", done: false, created_at: "2026-12-19 14:10" },
+        { id: 2, title: "Compilar sys-scan con gcc -Wall -Wextra", category: "c++", done: true, created_at: "2026-12-19 13:45" },
+        { id: 3, title: "Crear índice compuesto en tabla items", category: "sql", done: false, created_at: "2026-12-19 12:30" }
+      ];
+
+      let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaults;
+      let selectedId = records[0]?.id ?? null;
+
+      const rowsEl = document.getElementById("rows");
+      const statsEl = document.getElementById("stats");
+      const sqlLineEl = document.getElementById("sql-line");
+      const pendingOnlyEl = document.getElementById("pending-only");
+      const titleInput = document.getElementById("title-input");
+      const catSelect = document.getElementById("cat-select");
+
+      function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      }
+
+      function nowUtc() {
+        return new Date().toISOString().slice(0, 16).replace("T", " ");
+      }
+
+      function render(sqlText) {
+        if (sqlText) sqlLineEl.textContent = sqlText;
+        const onlyPending = pendingOnlyEl.checked;
+        const list = records
+          .filter((r) => !onlyPending || !r.done)
+          .sort((a, b) => Number(a.done) - Number(b.done) || b.id - a.id);
+
+        rowsEl.innerHTML = "";
+        if (!list.length) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td colspan="4" style="color: var(--muted); text-align:center; padding: 28px;">Sin registros para mostrar.</td>`;
+          rowsEl.appendChild(tr);
+        } else {
+          list.forEach((rec) => {
+            const tr = document.createElement("tr");
+            if (rec.id === selectedId) tr.classList.add("is-selected");
+            if (rec.done) tr.classList.add("is-done");
+
+            tr.innerHTML = `
+              <td class="col-state">${rec.done ? "[x]" : "[ ]"}</td>
+              <td class="col-title"></td>
+              <td class="col-cat"></td>
+              <td class="col-date">${rec.created_at}</td>
+            `;
+            tr.querySelector(".col-title").textContent = rec.title;
+            tr.querySelector(".col-cat").textContent = rec.category;
+
+            tr.addEventListener("click", () => {
+              selectedId = rec.id;
+              render();
+            });
+            tr.addEventListener("dblclick", () => {
+              selectedId = rec.id;
+              toggleSelected();
+            });
+            rowsEl.appendChild(tr);
+          });
+        }
+
+        const total = records.length;
+        const pending = records.filter((r) => !r.done).length;
+        statsEl.textContent = `total: ${total} · pendientes: ${pending}`;
+      }
+
+      function toggleSelected() {
+        const target = records.find((r) => r.id === selectedId);
+        if (!target) return;
+        target.done = !target.done;
+        save();
+        render(`UPDATE records SET done = ${target.done ? 1 : 0} WHERE id = ${target.id};`);
+      }
+
+      function deleteSelected() {
+        if (selectedId === null) return;
+        const id = selectedId;
+        records = records.filter((r) => r.id !== id);
+        selectedId = records[0]?.id ?? null;
+        save();
+        render(`DELETE FROM records WHERE id = ${id};`);
+      }
+
+      document.getElementById("add-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        if (!title) return;
+        const nextId = records.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+        const category = catSelect.value;
+        records.push({ id: nextId, title, category, done: false, created_at: nowUtc() });
+        selectedId = nextId;
+        titleInput.value = "";
+        save();
+        render(`INSERT INTO records (title, category, done) VALUES ('${title.replaceAll("'", "''")}', '${category}', 0);`);
+      });
+
+      document.getElementById("toggle-btn").addEventListener("click", toggleSelected);
+      document.getElementById("delete-btn").addEventListener("click", deleteSelected);
+      pendingOnlyEl.addEventListener("change", () => {
+        const where = pendingOnlyEl.checked ? " WHERE done = 0" : "";
+        render(`SELECT id, title, category, done, created_at FROM records${where} ORDER BY done ASC, id DESC;`);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

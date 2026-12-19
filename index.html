@@ -28,6 +28,10 @@
         </button>
       </nav>
       <div class="topbar-meta">
+        <button class="theme-btn" id="theme-btn" type="button" title="Cambiar paleta Linux (graphite / gruvbox / nord)">
+          <span class="theme-dot" aria-hidden="true"></span><span id="theme-label">graphite</span>
+        </button>
+        <span class="meta-sep" aria-hidden="true">/</span>
         <span class="meta-pill" id="meta-kernel">linux · x86_64</span>
         <span class="meta-sep" aria-hidden="true">/</span>
         <time class="meta-clock" id="clock" datetime="">00:00</time>
@@ -256,7 +260,10 @@
                   <button type="button" class="viewer-back" id="viewer-back">← volver</button>
                   <span class="viewer-path" id="viewer-path">projects/</span>
                 </div>
-                <button type="button" class="viewer-copy" id="viewer-copy">copiar</button>
+                <div class="viewer-actions">
+                  <a class="viewer-gh" id="viewer-gh" href="#" target="_blank" rel="noopener noreferrer" hidden>github ↗</a>
+                  <button type="button" class="viewer-copy" id="viewer-copy">copiar</button>
+                </div>
               </div>
               <div class="viewer-tabs" id="viewer-tabs" role="tablist" aria-label="Archivos del proyecto"></div>
               <pre class="viewer-code"><code id="viewer-content"></code></pre>
@@ -286,7 +293,7 @@
             class="terminal-input"
             type="text"
             spellcheck="false"
-            placeholder="escribe 'help', 'conocimientos', 'info docker' o usa [1-4]..."
+            placeholder="escribe 'help', 'demos', 'info docker', 'theme' o usa [1-4]..."
             aria-label="Terminal de navegación"
           />
         </form>

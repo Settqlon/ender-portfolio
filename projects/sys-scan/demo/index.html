@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sys-scan — Demo CLI Linux (C + C++17)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1014;
+      --win: #151921;
+      --bar: #11151b;
+      --elev: #1b212c;
+      --border: #2a3342;
+      --text: #e6eaf0;
+      --muted: #8b97aa;
+      --green: #7ec699;
+      --amber: #e59b22;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #354052 transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      background-image: radial-gradient(rgba(152, 163, 179, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .win {
+      width: 100%;
+      max-width: 760px;
+      background: var(--win);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 18px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .bar a { color: var(--amber); text-decoration: none; }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #13171f;
+    }
+    .presets button {
+      padding: 5px 10px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .presets button:hover { border-color: var(--amber); color: var(--amber); }
+    .screen {
+      margin: 0;
+      padding: 18px;
+      min-height: 310px;
+      max-height: 380px;
+      overflow: auto;
+      background: #0e1217;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-muted { color: var(--muted); }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      background: var(--bar);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .prompt-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      caret-color: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <main class="win">
+    <header class="bar">
+      <span>ender@linux: ~/projects/sys-scan</span>
+      <a href="../../../index.html#proyectos">← volver al portafolio</a>
+    </header>
+
+    <div class="presets">
+      <button type="button" data-cmd="make">make</button>
+      <button type="button" data-cmd="./sys-scan .">./sys-scan .</button>
+      <button type="button" data-cmd="./sys-scan projects/">./sys-scan projects/</button>
+      <button type="button" data-cmd="cat /proc/uptime">cat /proc/uptime</button>
+      <button type="button" data-cmd="clear">clear</button>
+    </div>
+
+    <div class="screen" id="screen" aria-live="polite"></div>
+
+    <form class="prompt-bar" id="cli-form" autocomplete="off">
+      <span><span class="c-green">ender</span><span class="c-muted">:</span><span class="c-amber">~/sys-scan</span><span class="c-muted">$</span></span>
+      <input id="cli-input" type="text" placeholder="prueba 'make', './sys-scan .' o 'help'..." />
+    </form>
+  </main>
+
+  <script>
+    (() => {
+      const screen = document.getElementById("screen");
+      const form = document.getElementById("cli-form");
+      const input = document.getElementById("cli-input");
+
+      const OUTPUTS = {
+        make: `<span class="c-muted">gcc -std=c11 -Wall -Wextra -O2 -c src/sysinfo.c -o sysinfo.o</span>
+<span class="c-muted">g++ -std=c++17 -Wall -Wextra -O2 -c src/main.cpp -o main.o</span>
+<span class="c-muted">g++ -std=c++17 -Wall -Wextra -O2 sysinfo.o main.o -o sys-scan</span>
+<span class="c-green">✓ binario compilado sin advertencias: ./sys-scan</span>`,
+        "./sys-scan .": `<span class="c-amber">sys-scan (C + C++ / Linux)</span>
+--------------------------
+uptime   : 2h 14m
+load 1m  : 0.42
+memory   : 3120 MB / 8192 MB
+
+scan     : ~/ender-portfolio
+files    : 27 (168 KB)
+top ext  :
+  .py    <span class="c-green">██████████</span>  5
+  .html  <span class="c-green">██████████</span>  5
+  .md    <span class="c-amber">████████</span>    4
+  .js    <span class="c-amber">██████</span>      3
+  .cpp   <span class="c-muted">██</span>          1`,
+        "./sys-scan projects/": `<span class="c-amber">sys-scan (C + C++ / Linux)</span>
+--------------------------
+uptime   : 2h 14m
+load 1m  : 0.39
+memory   : 3118 MB / 8192 MB
+
+scan     : ~/ender-portfolio/projects
+files    : 21 (114 KB)
+top ext  : .py (5), .md (4), .html (4), .c/.cpp/.h (3), .java (1)`,
+        "cat /proc/uptime": `8042.19 31984.51`,
+        help: `<span class="c-green">comandos disponibles:</span>
+  make                   compila src/sysinfo.c (C11) + src/main.cpp (C++17)
+  ./sys-scan .           inspecciona el repositorio completo
+  ./sys-scan projects/   inspecciona solo los proyectos
+  cat /proc/uptime       muestra el uptime crudo del kernel
+  clear                  limpia la terminal`
+      };
+
+      function run(cmd) {
+        const clean = cmd.trim();
+        if (!clean) return;
+        if (clean === "clear") {
+          screen.innerHTML = "";
+          return;
+        }
+        const safe = clean.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        const header = `<span class="c-green">$</span> <span class="c-amber">${safe}</span>\n`;
+        const reply = OUTPUTS[clean] || `bash: ${safe}: comando no disponible en esta demo (usa 'help').`;
+        screen.innerHTML += `${screen.innerHTML ? "\n\n" : ""}${header}${reply}`;
+        screen.scrollTop = screen.scrollHeight;
+      }
+
+      document.querySelectorAll("[data-cmd]").forEach((btn) => {
+        btn.addEventListener("click", () => run(btn.dataset.cmd));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        run(input.value);
+        input.value = "";
+      });
+
+      run("./sys-scan .");
+    })();
+  </script>
+</body>
+</html>
