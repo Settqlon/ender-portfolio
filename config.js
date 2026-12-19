@@ -11,27 +11,27 @@ window.SITE_CONFIG = {
 
   // Datos principales de la vista "inicio"
   name: "Ender Colmenares",
-  role: "Programador · Software, Sistemas, APIs & Linux",
-  bio: "Me apasiona programar y construir software sólido desde cero: desde código eficiente en C/C++ y proyectos en Java hasta apps de escritorio en Python/Tkinter, APIs, SQL, análisis de datos y entornos con Docker.",
+  role: "Programador · Software, Datos, Arduino & Linux",
+  bio: "Me apasiona programar y unir software con el mundo real: desde código en C/C++ y proyectos con Arduino/electrónica hasta Java, apps en Python/Tkinter, análisis de datos, APIs, SQL y Docker.",
 
   // Pequeña ficha tipo neofetch
   specs: [
     { key: "os", value: "Linux" },
     { key: "lenguajes", value: "C · C++ · Java · Python · JS · SQL" },
-    { key: "enfoque", value: "Sistemas, APIs, análisis de datos, n8n y backend" },
+    { key: "enfoque", value: "APIs, datos, Arduino/embebidos, n8n y backend" },
     { key: "github", value: "github.com/Settqlon" }
   ],
 
   // Resumen rápido al pie de "inicio" (cada elemento abre su detalle en "conocimientos")
-  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "MariaDB", "Análisis de datos", "n8n", "Docker"],
+  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "MariaDB", "Análisis de datos", "n8n", "Arduino", "Docker"],
 
   // Saludos breves que muestra Tux al hacer clic sobre él en "inicio"
   tuxGreetings: [
     "hola_",
     "gcc -Wall ✓",
+    "Serial.begin(9600)",
     "javac Main.java ✓",
     "docker compose up",
-    "python3 app.py",
     "uptime: 100%"
   ],
 
@@ -118,13 +118,19 @@ window.SITE_CONFIG = {
     },
     {
       id: "frameworks",
-      label: "frameworks & ui",
+      label: "frameworks & librerías",
       items: [
         {
           name: "Tkinter",
           core: true,
           desc: "Interfaces gráficas de escritorio en Python: herramientas internas, gestores locales y apps ligeras conectadas a SQL.",
           uses: ["apps de escritorio", "CRUD local", "integración SQLite"]
+        },
+        {
+          name: "CustomTkinter",
+          core: true,
+          desc: "Extensión moderna de Tkinter para crear aplicaciones de escritorio en Python con estética oscura y widgets limpios.",
+          uses: ["UI moderna en Python", "paneles de control", "apps de escritorio"]
         },
         {
           name: "FastAPI",
@@ -143,6 +149,24 @@ window.SITE_CONFIG = {
           core: false,
           desc: "Framework completo en Python con ORM integrado, panel de administración y arquitectura ordenada para apps con SQL.",
           uses: ["ORM", "autenticación", "backends completos"]
+        },
+        {
+          name: "SQLAlchemy",
+          core: false,
+          desc: "Toolkit SQL y ORM en Python para interactuar de forma limpia con MariaDB, PostgreSQL y SQLite.",
+          uses: ["modelos SQL", "sesiones y queries", "migraciones"]
+        },
+        {
+          name: "Matplotlib / Seaborn",
+          core: false,
+          desc: "Librerías de visualización en Python para graficar métricas, tendencias y resultados de análisis de datos.",
+          uses: ["gráficas de datos", "exploración visual", "reportes"]
+        },
+        {
+          name: "PySerial / Requests",
+          core: true,
+          desc: "Puente práctico en Python entre comunicación serial con placas Arduino y consumo de APIs HTTP externas.",
+          uses: ["lectura serial Arduino", "peticiones HTTP", "telemetría"]
         },
         {
           name: "Spring Boot",
@@ -167,6 +191,12 @@ window.SITE_CONFIG = {
           core: false,
           desc: "Interfaces web modulares basadas en componentes reutilizables y manejo claro del estado.",
           uses: ["componentes", "SPAs", "estado reactivo"]
+        },
+        {
+          name: "Next.js",
+          core: false,
+          desc: "Framework sobre React para aplicaciones web completas con enrutamiento, renderizado híbrido y API routes.",
+          uses: ["apps full-stack", "SSR / estático", "rutas API"]
         },
         {
           name: "Tailwind CSS",
@@ -197,6 +227,12 @@ window.SITE_CONFIG = {
           core: true,
           desc: "Manipulación tabular de datos, cruces entre CSV, JSON y bases SQL, agregaciones y cálculo numérico en Python.",
           uses: ["DataFrames", "agregaciones", "procesamiento CSV/SQL"]
+        },
+        {
+          name: "Jupyter",
+          core: false,
+          desc: "Notebooks interactivos para experimentar, documentar análisis de datos y probar modelos o consultas paso a paso.",
+          uses: ["exploración de datos", "notebooks", "prototipos Python"]
         },
         {
           name: "n8n",
@@ -305,6 +341,48 @@ window.SITE_CONFIG = {
           core: false,
           desc: "Acceso remoto seguro por llaves, gestión de servicios en segundo plano y revisión de logs en servidores Linux.",
           uses: ["llaves SSH", "servicios daemon", "journalctl"]
+        }
+      ]
+    },
+    {
+      id: "hardware",
+      label: "hardware & arduino",
+      items: [
+        {
+          name: "Arduino",
+          core: true,
+          desc: "Prototipado electrónico y programación en C/C++ sobre microcontroladores para automatización, sensores y control físico.",
+          uses: ["C/C++ embebido", "prototipado", "control físico"]
+        },
+        {
+          name: "ESP32 / IoT",
+          core: true,
+          desc: "Microcontroladores con Wi-Fi/Bluetooth para enviar telemetría a APIs REST, bases SQL o flujos en n8n.",
+          uses: ["Wi-Fi / HTTP", "telemetría", "proyectos IoT"]
+        },
+        {
+          name: "Sensores & Actuadores",
+          core: true,
+          desc: "Lectura analógica/digital, PWM, relés, servos y módulos de medición integrados en circuitos prácticos.",
+          uses: ["lectura de sensores", "PWM y servos", "automatización"]
+        },
+        {
+          name: "Serial / I2C / SPI",
+          core: false,
+          desc: "Protocolos de comunicación entre microcontroladores, periféricos y scripts en Python desde Linux.",
+          uses: ["puerto serie UART", "bus I2C / SPI", "conexión con PC"]
+        },
+        {
+          name: "PlatformIO",
+          core: false,
+          desc: "Flujo moderno de compilación, gestión de librerías y carga de firmware para Arduino y ESP32.",
+          uses: ["builds C/C++", "librerías embebidas", "monitor serial"]
+        },
+        {
+          name: "MQTT",
+          core: false,
+          desc: "Protocolo ligero de mensajería publish/subscribe para conectar dispositivos IoT con backends y dashboards.",
+          uses: ["mensajería IoT", "brokers ligeros", "tiempo real"]
         }
       ]
     }
