@@ -8,7 +8,6 @@
   let currentView = "inicio";
   let currentTheme = "graphite";
   let greetingIndex = 0;
-  let readPhraseIndex = 0;
   let callPhraseIndex = 0;
   let activeSkillFilter = "all";
   let selectedSkillName = null;
@@ -344,12 +343,20 @@
     });
   }
 
+  function triggerTuxReadFlip() {
+    if (!tuxReadBtn) return;
+    tuxReadBtn.classList.remove("is-flipping");
+    void tuxReadBtn.offsetWidth;
+    tuxReadBtn.classList.add("is-flipping");
+  }
+
   function selectSkill(skillName) {
     const found = findSkill(skillName);
     if (!found) return;
     selectedSkillName = found.name;
     renderSkillGroups();
     updateInspector(found);
+    triggerTuxReadFlip();
   }
 
   function renderSkillsLegend() {
@@ -367,6 +374,10 @@
     inspectorNameEl.textContent = skill.name.toLowerCase();
     inspectorCatEl.textContent = `~/${skill.categoryLabel}`;
     inspectorDescEl.textContent = skill.desc;
+
+    if (tuxReadBubble) {
+      tuxReadBubble.textContent = `${skill.name}_`;
+    }
 
     if (inspectorTierEl) {
       inspectorTierEl.textContent = skill.core ? "principal" : "complementario";
@@ -598,15 +609,11 @@
 
   if (tuxReadBtn) {
     tuxReadBtn.addEventListener("click", () => {
-      const phrases = cfg.tuxReadPhrases && cfg.tuxReadPhrases.length
-        ? cfg.tuxReadPhrases
-        : ["man tux_"];
-      readPhraseIndex = (readPhraseIndex + 1) % phrases.length;
-      tuxReadBubble.textContent = phrases[readPhraseIndex];
-
-      tuxReadBtn.classList.remove("is-flipping");
-      void tuxReadBtn.offsetWidth;
-      tuxReadBtn.classList.add("is-flipping");
+      const visibleItems = getVisibleCategories().flatMap((c) => c.items);
+      if (!visibleItems.length) return;
+      const currentIdx = visibleItems.findIndex((i) => i.name === selectedSkillName);
+      const nextItem = visibleItems[(currentIdx + 1) % visibleItems.length];
+      selectSkill(nextItem.name);
     });
   }
 
