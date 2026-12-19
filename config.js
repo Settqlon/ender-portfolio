@@ -18,12 +18,12 @@ window.SITE_CONFIG = {
   specs: [
     { key: "os", value: "Linux" },
     { key: "lenguajes", value: "C · C++ · Java · Python · JS · SQL" },
-    { key: "enfoque", value: "Sistemas, APIs, escritorio y backend" },
+    { key: "enfoque", value: "Sistemas, APIs, automatización (n8n) y backend" },
     { key: "github", value: "github.com/Settqlon" }
   ],
 
   // Resumen rápido al pie de "inicio" (cada elemento abre su detalle en "conocimientos")
-  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "APIs REST", "Docker"],
+  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "APIs REST", "n8n", "Docker"],
 
   // Saludos breves que muestra Tux al hacer clic sobre él en "inicio"
   tuxGreetings: [
@@ -142,6 +142,11 @@ window.SITE_CONFIG = {
           name: "APIs REST",
           core: true,
           desc: "Diseño, consumo e integración de endpoints HTTP/JSON, autenticación por tokens, códigos de estado y pruebas."
+        },
+        {
+          name: "n8n",
+          core: true,
+          desc: "Automatización de flujos de trabajo, webhooks, integración entre APIs, bases de datos SQL y servicios self-hosted con Docker."
         },
         {
           name: "PostgreSQL",
