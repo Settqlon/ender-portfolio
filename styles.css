@@ -401,6 +401,7 @@ a {
 
 .tux-button:focus-visible,
 .tux-typing-card:focus-visible,
+.tux-call-card:focus-visible,
 .ws-btn:focus-visible,
 .action-link:focus-visible,
 .contact-copy:focus-visible,
@@ -925,14 +926,59 @@ a {
 }
 
 /* ==========================================================================
-   Vista 3: Contacto
+   Vista 4: Contacto (Tux llamando)
    ========================================================================== */
 
+.contact-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
 .contact-note {
-  margin: 12px 0 26px;
+  margin: 10px 0 0;
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  max-width: 52ch;
+  font-size: 0.94rem;
+  max-width: 46ch;
+}
+
+.tux-call-card {
+  position: relative;
+  flex-shrink: 0;
+  padding: 24px 12px 6px;
+  background: rgba(13, 16, 20, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.tux-call-card:hover {
+  border-color: var(--border-strong);
+  background: rgba(13, 16, 20, 0.72);
+}
+
+.tux-call-bubble {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-green);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tux-call-svg {
+  width: 162px;
+  height: auto;
+  display: block;
 }
 
 .contact-list {
@@ -1311,6 +1357,95 @@ a.contact-val:hover {
   }
 }
 
+/* 3. Tux llamando */
+.tux-call-body {
+  transform-origin: 86px 162px;
+  animation: tuxCallNod 3.2s ease-in-out infinite;
+}
+
+.tux-call-eyes {
+  transform-origin: 86px 54px;
+  animation: tuxBlink 4.6s ease-in-out infinite;
+}
+
+.tux-phone-arm {
+  transform-origin: 118px 92px;
+  animation: phoneTilt 3.2s ease-in-out infinite;
+}
+
+.tux-call-card.is-ringing .tux-phone-arm {
+  animation: phoneRing 0.42s ease-in-out 3;
+}
+
+.tux-talk-beak {
+  transform-origin: 86px 68px;
+  animation: beakChat 2.6s ease-in-out infinite;
+}
+
+.call-wave {
+  opacity: 0;
+  animation: callWavePulse 2.1s ease-out infinite;
+}
+.call-wave.w2 {
+  animation-delay: 0.35s;
+}
+.call-wave.w3 {
+  animation-delay: 0.7s;
+}
+
+@keyframes tuxCallNod {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(-1.2deg);
+  }
+}
+
+@keyframes phoneTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes phoneRing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes beakChat {
+  0%, 20%, 40%, 100% {
+    transform: scaleY(1);
+  }
+  10%, 30% {
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes callWavePulse {
+  0% {
+    opacity: 0;
+    transform: translateX(-2px);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+}
+
 /* ==========================================================================
    Responsive & Accesibilidad
    ========================================================================== */
@@ -1335,9 +1470,16 @@ a.contact-val:hover {
   }
 
   .projects-header,
-  .skills-header {
+  .skills-header,
+  .contact-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .tux-call-card {
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
   }
 
   .skills-groups {

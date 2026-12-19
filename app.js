@@ -8,6 +8,7 @@
   let currentView = "inicio";
   let currentTheme = "graphite";
   let greetingIndex = 0;
+  let callPhraseIndex = 0;
   let activeSkillFilter = "all";
   let selectedSkillName = null;
 
@@ -48,6 +49,8 @@
   const tuxWaveBubble = document.getElementById("tux-wave-bubble");
   const tuxTypeBtn = document.getElementById("tux-type-btn");
   const typingStatus = document.getElementById("typing-status");
+  const tuxCallBtn = document.getElementById("tux-call-btn");
+  const tuxCallBubble = document.getElementById("tux-call-bubble");
 
   const projectListEl = document.getElementById("project-list");
   const codeViewerEl = document.getElementById("code-viewer");
@@ -547,6 +550,20 @@
     tuxTypeBtn.addEventListener("click", () => {
       const turbo = tuxTypeBtn.classList.toggle("is-turbo");
       typingStatus.textContent = turbo ? "compilando rápido..." : "coding...";
+    });
+  }
+
+  if (tuxCallBtn) {
+    tuxCallBtn.addEventListener("click", () => {
+      const phrases = cfg.tuxCallPhrases && cfg.tuxCallPhrases.length
+        ? cfg.tuxCallPhrases
+        : ["en línea_"];
+      callPhraseIndex = (callPhraseIndex + 1) % phrases.length;
+      tuxCallBubble.textContent = phrases[callPhraseIndex];
+
+      tuxCallBtn.classList.remove("is-ringing");
+      void tuxCallBtn.offsetWidth;
+      tuxCallBtn.classList.add("is-ringing");
     });
   }
 

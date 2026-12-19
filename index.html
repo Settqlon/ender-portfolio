@@ -270,11 +270,80 @@
             </section>
           </article>
 
-          <!-- VISTA 3: CONTACTO (ultra limpio y tranquilo) -->
+          <!-- VISTA 4: CONTACTO (Tux llamando) -->
           <article class="view" id="view-contacto" data-view-panel="contacto" hidden>
-            <p class="cmd-line"><span class="prompt">$</span> cat contacto.txt</p>
-            <h2 class="section-title">Contacto</h2>
-            <p class="contact-note" id="contact-note"></p>
+            <div class="contact-header">
+              <div>
+                <p class="cmd-line"><span class="prompt">$</span> cat contacto.txt</p>
+                <h2 class="section-title">Contacto</h2>
+                <p class="contact-note" id="contact-note"></p>
+              </div>
+
+              <button class="tux-call-card" id="tux-call-btn" type="button" aria-label="Tux llamando por teléfono — haz clic para saludar">
+                <span class="tux-call-bubble" id="tux-call-bubble">en línea_</span>
+                <svg class="tux-svg tux-call-svg" viewBox="0 0 185 182" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración animada de Tux llamando por teléfono">
+                  <!-- Sombra suave -->
+                  <ellipse cx="86" cy="168" rx="44" ry="7" fill="#080a0d" opacity="0.65" />
+
+                  <!-- Ondas de señal / llamada animadas -->
+                  <g class="call-waves">
+                    <path class="call-wave w1" d="M138 42 C145 48, 146 58, 140 66" stroke="#7ec699" stroke-width="2" stroke-linecap="round" />
+                    <path class="call-wave w2" d="M146 35 C156 44, 158 60, 149 72" stroke="#e59b22" stroke-width="2" stroke-linecap="round" />
+                    <path class="call-wave w3" d="M154 28 C167 41, 169 62, 158 78" stroke="#7ec699" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+
+                  <g class="tux-call-body">
+                    <!-- Patas -->
+                    <path d="M52 156 C44 158, 41 165, 49 167 C56 169, 71 168, 77 164 C80 161, 77 155, 70 154 Z" fill="#e59b22" />
+                    <path d="M50 163 C55 164, 61 164, 66 162" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M120 156 C128 158, 131 165, 123 167 C116 169, 101 168, 95 164 C92 161, 95 155, 102 154 Z" fill="#e59b22" />
+                    <path d="M122 163 C117 164, 111 164, 106 162" stroke="#bd780e" stroke-width="1.5" stroke-linecap="round" />
+
+                    <!-- Aleta izquierda en reposo -->
+                    <path class="tux-wing-rest" d="M49 91 C36 99, 31 120, 39 132 C43 137, 50 135, 53 125 C55 115, 56 103, 53 92 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.5" />
+
+                    <!-- Cuerpo principal -->
+                    <path d="M86 22 C62 22, 51 40, 51 65 C51 81, 44 98, 44 121 C44 148, 62 162, 86 162 C110 162, 128 148, 128 121 C128 98, 121 81, 121 65 C121 40, 110 22, 86 22 Z" fill="#1e242e" stroke="#424e62" stroke-width="1.6" />
+                    <path d="M68 30 C76 25, 91 25, 102 30" stroke="#53627a" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+                    <!-- Panza blanca -->
+                    <path d="M86 77 C68 77, 57 96, 57 121 C57 143, 69 156, 86 156 C103 156, 115 143, 115 121 C115 96, 104 77, 86 77 Z" fill="#e9edf2" />
+                    <path d="M61 132 C66 146, 75 154, 86 154 C97 154, 106 146, 111 132 C105 143, 96 148, 86 148 C76 148, 67 143, 61 132 Z" fill="#cfd6e0" opacity="0.65" />
+
+                    <!-- Ojos con parpadeo -->
+                    <g class="tux-call-eyes">
+                      <ellipse cx="74" cy="54" rx="8.6" ry="11.4" fill="#f4f6f9" />
+                      <ellipse cx="99" cy="54" rx="8.6" ry="11.4" fill="#f4f6f9" />
+                      <ellipse cx="76.5" cy="54.5" rx="4.4" ry="5.8" fill="#111419" />
+                      <ellipse cx="101.5" cy="54.5" rx="4.4" ry="5.8" fill="#111419" />
+                      <circle cx="78" cy="52" r="1.7" fill="#ffffff" />
+                      <circle cx="103" cy="52" r="1.7" fill="#ffffff" />
+                    </g>
+
+                    <!-- Pico hablando suavemente -->
+                    <g class="tux-talk-beak">
+                      <path d="M74 69 C79 78, 94 78, 99 69 C94 73, 79 73, 74 69 Z" fill="#c97d10" />
+                      <path d="M71 68 C74 60, 81 58, 86.5 58 C92 58, 99 60, 102 68 C96 73, 77 73, 71 68 Z" fill="#eb9f24" />
+                      <path d="M79 62.5 C84 61, 89 61, 93 62.5" stroke="#f7c86a" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                    </g>
+
+                    <!-- Brazo derecho + teléfono retro en la oreja -->
+                    <g class="tux-phone-arm">
+                      <!-- Auricular clásico con buen contraste -->
+                      <path d="M119 42 C125 40, 131 44, 131 51 C131 56, 127 59, 124 62 C122 65, 121 69, 123 73 C126 76, 127 81, 122 85 C117 88, 111 86, 109 81 C107 76, 109 71, 113 67 C116 63, 117 58, 115 53 C113 48, 114 43, 119 42 Z" fill="#4f5d75" stroke="#899ab5" stroke-width="1.6" />
+                      <!-- Cápsula superior e inferior del teléfono -->
+                      <ellipse cx="122" cy="49" rx="4.4" ry="3.4" fill="#2b3342" />
+                      <ellipse cx="116" cy="78" rx="4.4" ry="3.4" fill="#2b3342" />
+                      <!-- LED de llamada activa -->
+                      <circle cx="127.5" cy="52" r="1.7" fill="#7ec699" />
+
+                      <!-- Aleta derecha sosteniendo el teléfono -->
+                      <path d="M120 96 C133 90, 138 77, 132 66 C129 61, 121 62, 119 69 C117 77, 116 86, 115 94 Z" fill="#1e242e" stroke="#4d5c74" stroke-width="1.5" />
+                    </g>
+                  </g>
+                </svg>
+              </button>
+            </div>
 
             <ul class="contact-list" id="contact-list"></ul>
           </article>

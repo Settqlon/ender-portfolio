@@ -35,6 +35,15 @@ window.SITE_CONFIG = {
     "uptime: 100%"
   ],
 
+  // Mensajes de Tux llamando al hacer clic sobre él en "contacto"
+  tuxCallPhrases: [
+    "en línea_",
+    "ring ring!",
+    "¡hablemos!",
+    "ping ender ✓",
+    "escríbeme_"
+  ],
+
   // Vista "conocimientos" — categorías estilo gestor de paquetes Linux
   skillsSubtitle: "Lenguajes, frameworks y herramientas con los que trabajo. Haz clic en cualquiera para ver detalle.",
   skillCategories: [
