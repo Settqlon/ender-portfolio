@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   ],
 
   // Resumen rápido al pie de "inicio" (cada elemento abre su detalle en "conocimientos")
-  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "APIs REST", "n8n", "Docker"],
+  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "MariaDB", "n8n", "Docker"],
 
   // Saludos breves que muestra Tux al hacer clic sobre él en "inicio"
   tuxGreetings: [
@@ -53,8 +53,8 @@ window.SITE_CONFIG = {
     "escríbeme_"
   ],
 
-  // Vista "conocimientos" — categorías estilo gestor de paquetes Linux
-  skillsSubtitle: "Lenguajes, frameworks y herramientas con los que trabajo. Haz clic en cualquiera para ver detalle.",
+  // Vista "conocimientos" — 4 grupos equilibrados estilo gestor de paquetes Linux
+  skillsSubtitle: "Lenguajes, frameworks, bases de datos y herramientas con los que construyo. Haz clic en cualquiera para ver detalle.",
   skillCategories: [
     {
       id: "lenguajes",
@@ -63,42 +63,56 @@ window.SITE_CONFIG = {
         {
           name: "C",
           core: true,
-          desc: "Programación de bajo nivel, manejo manual de memoria, punteros, estructuras de datos y utilidades cercanas al sistema Linux."
+          desc: "Programación de bajo nivel, manejo manual de memoria, punteros, estructuras de datos y utilidades cercanas al sistema Linux.",
+          uses: ["punteros y memoria", "CLI en Linux", "estructuras de datos"]
         },
         {
           name: "C++",
           core: true,
-          desc: "Código de alto rendimiento, POO, STL, algoritmos y herramientas rápidas de consola y sistemas."
+          desc: "Código de alto rendimiento, POO, STL, algoritmos y herramientas rápidas de consola y sistemas.",
+          uses: ["C++17 / STL", "algoritmos", "rendimiento"]
         },
         {
           name: "Java",
           core: true,
-          desc: "Programación orientada a objetos sólida, aplicaciones estructuradas, servicios backend y lógica robusta multiplataforma."
+          desc: "Programación orientada a objetos sólida, aplicaciones estructuradas, servicios backend y lógica robusta multiplataforma.",
+          uses: ["POO", "servicios HTTP", "backends modulares"]
         },
         {
           name: "Python",
           core: true,
-          desc: "Scripts, automatización, APIs, procesamiento de datos y aplicaciones de escritorio claras y mantenibles."
+          desc: "Scripts, automatización, APIs, procesamiento de datos y aplicaciones de escritorio claras y mantenibles.",
+          uses: ["APIs", "Tkinter", "automatización"]
         },
         {
           name: "JavaScript",
           core: true,
-          desc: "Interfaces web dinámicas, consumo e integración de APIs, interactividad y servicios ligeros en el ecosistema JS."
+          desc: "Interfaces web dinámicas, consumo e integración de APIs, interactividad y servicios ligeros en el ecosistema JS.",
+          uses: ["DOM / fetch", "apps web", "integración REST"]
         },
         {
           name: "SQL",
           core: true,
-          desc: "Diseño de esquemas relacionales, consultas complejas, joins, índices e integridad de datos en motores SQL."
+          desc: "Diseño de esquemas relacionales, consultas complejas, joins, índices e integridad de datos en motores SQL.",
+          uses: ["modelado relacional", "joins e índices", "consultas optimizadas"]
         },
         {
           name: "TypeScript",
           core: false,
-          desc: "Tipado estático sobre JavaScript para mantener proyectos web y backends más predecibles al crecer."
+          desc: "Tipado estático sobre JavaScript para mantener proyectos web y backends más predecibles al crecer.",
+          uses: ["tipado seguro", "interfaces", "escala en JS"]
         },
         {
           name: "Bash",
           core: false,
-          desc: "Automatización de tareas en terminal, scripts de respaldo y configuración limpia de entornos Linux."
+          desc: "Automatización de tareas en terminal, scripts de respaldo y configuración limpia de entornos Linux.",
+          uses: ["scripts shell", "automatización", "administración Linux"]
+        },
+        {
+          name: "HTML / CSS",
+          core: false,
+          desc: "Maquetación semántica, diseño responsivo, animaciones CSS puras y vistas limpias sin dependencias pesadas.",
+          uses: ["layouts Grid/Flex", "SVG animado", "responsive"]
         }
       ]
     },
@@ -109,37 +123,56 @@ window.SITE_CONFIG = {
         {
           name: "Tkinter",
           core: true,
-          desc: "Interfaces gráficas de escritorio en Python: herramientas internas, gestores locales y apps ligeras conectadas a SQL."
+          desc: "Interfaces gráficas de escritorio en Python: herramientas internas, gestores locales y apps ligeras conectadas a SQL.",
+          uses: ["apps de escritorio", "CRUD local", "integración SQLite"]
         },
         {
           name: "FastAPI",
           core: true,
-          desc: "Creación de APIs REST rápidas en Python con validación automática, tipado y documentación OpenAPI lista para probar."
-        },
-        {
-          name: "Spring Boot",
-          core: false,
-          desc: "Desarrollo de servicios backend y APIs REST en Java con arquitectura ordenada, inyección de dependencias y persistencia SQL."
+          desc: "Creación de APIs REST rápidas en Python con validación automática, tipado y documentación OpenAPI lista para probar.",
+          uses: ["endpoints REST", "validación Pydantic", "Swagger / OpenAPI"]
         },
         {
           name: "Flask",
           core: false,
-          desc: "Microframework en Python ideal para prototipos rápidos, microservicios y paneles web minimalistas."
+          desc: "Microframework en Python ideal para prototipos rápidos, microservicios y paneles web minimalistas.",
+          uses: ["microservicios", "prototipos", "rutas ligeras"]
+        },
+        {
+          name: "Django",
+          core: false,
+          desc: "Framework completo en Python con ORM integrado, panel de administración y arquitectura ordenada para apps con SQL.",
+          uses: ["ORM", "autenticación", "backends completos"]
+        },
+        {
+          name: "Spring Boot",
+          core: false,
+          desc: "Desarrollo de servicios backend y APIs REST en Java con arquitectura ordenada, inyección de dependencias y persistencia SQL.",
+          uses: ["APIs en Java", "JPA / SQL", "servicios empresariales"]
         },
         {
           name: "Node.js",
           core: false,
-          desc: "JavaScript en servidor para APIs, herramientas CLI y utilidades en tiempo real."
+          desc: "JavaScript en servidor para APIs, herramientas CLI y utilidades en tiempo real.",
+          uses: ["backend JS", "scripts CLI", "servicios ligeros"]
         },
         {
           name: "Express",
           core: false,
-          desc: "Enrutamiento limpio y middlewares en Node.js para construir endpoints REST sin sobrecarga."
+          desc: "Enrutamiento limpio y middlewares en Node.js para construir endpoints REST sin sobrecarga.",
+          uses: ["middlewares", "rutas REST", "APIs rápidas"]
         },
         {
           name: "React",
           core: false,
-          desc: "Interfaces web modulares basadas en componentes reutilizables y manejo claro del estado."
+          desc: "Interfaces web modulares basadas en componentes reutilizables y manejo claro del estado.",
+          uses: ["componentes", "SPAs", "estado reactivo"]
+        },
+        {
+          name: "Tailwind CSS",
+          core: false,
+          desc: "Estilado ágil basado en utilidades para construir interfaces consistentes y responsivas rápidamente.",
+          uses: ["UI rápida", "diseño responsivo", "sistemas de diseño"]
         }
       ]
     },
@@ -150,37 +183,56 @@ window.SITE_CONFIG = {
         {
           name: "APIs REST",
           core: true,
-          desc: "Diseño, consumo e integración de endpoints HTTP/JSON, autenticación por tokens, códigos de estado y pruebas."
+          desc: "Diseño, consumo e integración de endpoints HTTP/JSON, autenticación por tokens, códigos de estado y pruebas.",
+          uses: ["HTTP / JSON", "auth por tokens", "integraciones"]
         },
         {
           name: "n8n",
           core: true,
-          desc: "Automatización de flujos de trabajo, webhooks, integración entre APIs, bases de datos SQL y servicios self-hosted con Docker."
+          desc: "Automatización de flujos de trabajo, webhooks, integración entre APIs, bases de datos SQL y servicios self-hosted con Docker.",
+          uses: ["flujos automatizados", "webhooks", "self-hosted en Docker"]
+        },
+        {
+          name: "MariaDB",
+          core: true,
+          desc: "Motor SQL relacional open-source rápido y compatible con MySQL, ideal para servidores Linux, backends y contenedores Docker.",
+          uses: ["servidores Linux", "persistencia SQL", "contenedores Docker"]
         },
         {
           name: "PostgreSQL",
           core: true,
-          desc: "Base de datos relacional robusta para backends en producción, consultas avanzadas y persistencia segura."
+          desc: "Base de datos relacional robusta para backends en producción, consultas avanzadas y persistencia segura.",
+          uses: ["consultas avanzadas", "integridad ACID", "producción"]
         },
         {
           name: "SQLite",
           core: true,
-          desc: "Motor SQL embebido ideal para apps de escritorio en Tkinter, utilidades locales y proyectos ligeros sin servidor."
+          desc: "Motor SQL embebido ideal para apps de escritorio en Tkinter, utilidades locales y proyectos ligeros sin servidor.",
+          uses: ["apps locales", "Tkinter", "pruebas en memoria"]
         },
         {
           name: "MySQL",
           core: false,
-          desc: "Modelado relacional, consultas SQL y mantenimiento de bases de datos clásicas para aplicaciones web y Java."
+          desc: "Modelado relacional, consultas SQL y mantenimiento de bases de datos clásicas para aplicaciones web y Java.",
+          uses: ["tablas relacionales", "consultas SQL", "migraciones"]
         },
         {
           name: "Redis",
           core: false,
-          desc: "Caché en memoria y estructuras rápidas para acelerar respuestas de APIs y gestionar sesiones."
+          desc: "Caché en memoria y estructuras rápidas para acelerar respuestas de APIs y gestionar sesiones.",
+          uses: ["caché rápida", "sesiones", "colas"]
+        },
+        {
+          name: "Webhooks",
+          core: false,
+          desc: "Comunicación orientada a eventos entre servicios externos, bots, automatizaciones en n8n y APIs propias.",
+          uses: ["eventos HTTP", "notificaciones", "automatización"]
         },
         {
           name: "JSON / OpenAPI",
           core: false,
-          desc: "Contratos claros de entrada/salida, serialización de datos y documentación interactiva para APIs."
+          desc: "Contratos claros de entrada/salida, serialización de datos y documentación interactiva para APIs.",
+          uses: ["contratos de API", "documentación", "validación"]
         }
       ]
     },
@@ -191,37 +243,56 @@ window.SITE_CONFIG = {
         {
           name: "Docker",
           core: true,
-          desc: "Empaquetado de aplicaciones en contenedores reproducibles para correr igual en desarrollo y producción."
+          desc: "Empaquetado de aplicaciones en contenedores reproducibles para correr igual en desarrollo y producción.",
+          uses: ["Dockerfiles", "entornos aislados", "despliegue reproducible"]
         },
         {
           name: "Docker Compose",
           core: true,
-          desc: "Orquestación local multi-contenedor (API + base de datos SQL + caché) levantada con un solo comando."
+          desc: "Orquestación local multi-contenedor (API + MariaDB/PostgreSQL + n8n) levantada con un solo comando.",
+          uses: ["multi-contenedor", "volúmenes y redes", "stacks locales"]
         },
         {
           name: "Linux",
           core: true,
-          desc: "Trabajo diario en terminal, permisos, procesos, servicios systemd y entornos de desarrollo limpios."
+          desc: "Trabajo diario en terminal, permisos, procesos, servicios systemd y entornos de desarrollo limpios.",
+          uses: ["terminal diaria", "permisos y procesos", "servidores"]
         },
         {
           name: "Git",
           core: true,
-          desc: "Control de versiones, flujo por ramas, historial limpio y trabajo colaborativo en repositorios."
+          desc: "Control de versiones, flujo por ramas, historial limpio y trabajo colaborativo en repositorios.",
+          uses: ["ramas y merges", "GitHub CLI", "historial limpio"]
         },
         {
           name: "GCC / Make",
           core: false,
-          desc: "Compilación, flags de advertencia y automatización de builds para proyectos en C y C++ sobre Linux."
+          desc: "Compilación, flags de advertencia y automatización de builds para proyectos en C y C++ sobre Linux.",
+          uses: ["gcc / g++", "Makefiles", "flags -Wall -Wextra"]
+        },
+        {
+          name: "GitHub Actions",
+          core: false,
+          desc: "Pipelines básicos de integración continua para correr pruebas automatizadas y publicar cambios en repositorios.",
+          uses: ["CI/CD", "tests automáticos", "GitHub Pages"]
         },
         {
           name: "curl / Postman",
           core: false,
-          desc: "Pruebas rápidas de endpoints HTTP, cabeceras, payloads JSON y depuración de APIs desde terminal o GUI."
+          desc: "Pruebas rápidas de endpoints HTTP, cabeceras, payloads JSON y depuración de APIs desde terminal o GUI.",
+          uses: ["depuración HTTP", "colecciones REST", "testing rápido"]
         },
         {
           name: "Nginx",
           core: false,
-          desc: "Proxy inverso ligero para servir sitios estáticos y exponer APIs detrás de contenedores."
+          desc: "Proxy inverso ligero para servir sitios estáticos y exponer APIs detrás de contenedores.",
+          uses: ["reverse proxy", "sitios estáticos", "enrutamiento"]
+        },
+        {
+          name: "SSH / systemd",
+          core: false,
+          desc: "Acceso remoto seguro por llaves, gestión de servicios en segundo plano y revisión de logs en servidores Linux.",
+          uses: ["llaves SSH", "servicios daemon", "journalctl"]
         }
       ]
     }

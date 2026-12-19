@@ -148,6 +148,7 @@
                 <h2 class="section-title">Conocimientos</h2>
                 <p class="section-sub" id="skills-sub"></p>
                 <div class="skill-filters" id="skill-filters" role="tablist" aria-label="Filtrar conocimientos"></div>
+                <div class="skills-legend" id="skills-legend" aria-label="Resumen de paquetes"></div>
               </div>
 
               <button class="tux-read-card" id="tux-read-btn" type="button" aria-label="Tux leyendo un libro — haz clic para pasar página">
@@ -223,10 +224,14 @@
             <!-- Inspector discreto estilo man/pkg info -->
             <div class="skill-inspector" id="skill-inspector" aria-live="polite">
               <div class="inspector-top">
-                <span class="inspector-cmd"><span class="prompt">$</span> info <strong id="inspector-name">python</strong></span>
-                <span class="inspector-cat" id="inspector-cat">lenguajes</span>
+                <span class="inspector-cmd"><span class="prompt">$</span> info <strong id="inspector-name">c</strong></span>
+                <div class="inspector-badges">
+                  <span class="inspector-tier" id="inspector-tier">principal</span>
+                  <span class="inspector-cat" id="inspector-cat">~/lenguajes</span>
+                </div>
               </div>
               <p class="inspector-desc" id="inspector-desc"></p>
+              <div class="inspector-uses" id="inspector-uses"></div>
             </div>
           </article>
 

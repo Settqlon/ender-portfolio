@@ -511,6 +511,34 @@ a {
   margin-top: 14px;
 }
 
+.skills-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.legend-dot.is-core {
+  background: var(--accent-green);
+}
+
 .tux-read-card {
   position: relative;
   flex-shrink: 0;
@@ -698,11 +726,56 @@ a {
   color: var(--text-muted);
 }
 
+.inspector-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inspector-tier {
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.inspector-tier.is-core {
+  color: var(--accent-green);
+  border-color: rgba(126, 198, 153, 0.35);
+}
+
 .inspector-desc {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   line-height: 1.55;
+}
+
+.inspector-uses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.inspector-uses-label {
+  color: var(--accent-amber);
+}
+
+.inspector-use-tag {
+  color: var(--text-secondary);
+}
+
+.inspector-use-tag + .inspector-use-tag::before {
+  content: "· ";
+  color: var(--text-muted);
 }
 
 /* ==========================================================================

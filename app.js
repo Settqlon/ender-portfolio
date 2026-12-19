@@ -37,10 +37,13 @@
   const themeLabelEl = document.getElementById("theme-label");
 
   const skillFiltersEl = document.getElementById("skill-filters");
+  const skillsLegendEl = document.getElementById("skills-legend");
   const skillsGroupsEl = document.getElementById("skills-groups");
   const inspectorNameEl = document.getElementById("inspector-name");
+  const inspectorTierEl = document.getElementById("inspector-tier");
   const inspectorCatEl = document.getElementById("inspector-cat");
   const inspectorDescEl = document.getElementById("inspector-desc");
+  const inspectorUsesEl = document.getElementById("inspector-uses");
 
   const terminalForm = document.getElementById("terminal-form");
   const terminalInput = document.getElementById("terminal-input");
@@ -118,6 +121,7 @@
     // Conocimientos
     if (allSkills.length > 0) {
       selectedSkillName = allSkills[0].name;
+      renderSkillsLegend();
       renderSkillFilters();
       renderSkillGroups();
       updateInspector(allSkills[0]);
@@ -348,10 +352,46 @@
     updateInspector(found);
   }
 
+  function renderSkillsLegend() {
+    if (!skillsLegendEl) return;
+    const total = allSkills.length;
+    const coreCount = allSkills.filter((s) => s.core).length;
+    const extraCount = total - coreCount;
+    skillsLegendEl.innerHTML =
+      `<span class="legend-item"><span class="legend-dot is-core" aria-hidden="true"></span>principal (${coreCount})</span>` +
+      `<span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>complementario (${extraCount})</span>` +
+      `<span class="legend-item">· ${total} pkgs instalados</span>`;
+  }
+
   function updateInspector(skill) {
     inspectorNameEl.textContent = skill.name.toLowerCase();
     inspectorCatEl.textContent = `~/${skill.categoryLabel}`;
     inspectorDescEl.textContent = skill.desc;
+
+    if (inspectorTierEl) {
+      inspectorTierEl.textContent = skill.core ? "principal" : "complementario";
+      inspectorTierEl.classList.toggle("is-core", Boolean(skill.core));
+    }
+
+    if (inspectorUsesEl) {
+      inspectorUsesEl.innerHTML = "";
+      if (skill.uses && skill.uses.length) {
+        const label = document.createElement("span");
+        label.className = "inspector-uses-label";
+        label.textContent = "uso:";
+        inspectorUsesEl.appendChild(label);
+
+        skill.uses.forEach((use) => {
+          const span = document.createElement("span");
+          span.className = "inspector-use-tag";
+          span.textContent = use;
+          inspectorUsesEl.appendChild(span);
+        });
+        inspectorUsesEl.hidden = false;
+      } else {
+        inspectorUsesEl.hidden = true;
+      }
+    }
   }
 
   // ---------------------------------------------------------------------------
