@@ -12,18 +12,18 @@ window.SITE_CONFIG = {
   // Datos principales de la vista "inicio"
   name: "Ender Colmenares",
   role: "Programador · Software, Sistemas, APIs & Linux",
-  bio: "Me apasiona programar y construir software sólido desde cero: desde código eficiente en C/C++ y proyectos estructurados en Java hasta apps de escritorio en Python/Tkinter, APIs, SQL y entornos con Docker.",
+  bio: "Me apasiona programar y construir software sólido desde cero: desde código eficiente en C/C++ y proyectos en Java hasta apps de escritorio en Python/Tkinter, APIs, SQL, análisis de datos y entornos con Docker.",
 
   // Pequeña ficha tipo neofetch
   specs: [
     { key: "os", value: "Linux" },
     { key: "lenguajes", value: "C · C++ · Java · Python · JS · SQL" },
-    { key: "enfoque", value: "Sistemas, APIs, automatización (n8n) y backend" },
+    { key: "enfoque", value: "Sistemas, APIs, análisis de datos, n8n y backend" },
     { key: "github", value: "github.com/Settqlon" }
   ],
 
   // Resumen rápido al pie de "inicio" (cada elemento abre su detalle en "conocimientos")
-  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "MariaDB", "n8n", "Docker"],
+  stack: ["C", "C++", "Java", "Python", "Tkinter", "JavaScript", "SQL", "MariaDB", "Análisis de datos", "n8n", "Docker"],
 
   // Saludos breves que muestra Tux al hacer clic sobre él en "inicio"
   tuxGreetings: [
@@ -81,8 +81,8 @@ window.SITE_CONFIG = {
         {
           name: "Python",
           core: true,
-          desc: "Scripts, automatización, APIs, procesamiento de datos y aplicaciones de escritorio claras y mantenibles.",
-          uses: ["APIs", "Tkinter", "automatización"]
+          desc: "Scripts, automatización, análisis de datos, APIs y aplicaciones de escritorio claras y mantenibles.",
+          uses: ["análisis de datos", "APIs", "Tkinter y scripts"]
         },
         {
           name: "JavaScript",
@@ -185,6 +185,18 @@ window.SITE_CONFIG = {
           core: true,
           desc: "Diseño, consumo e integración de endpoints HTTP/JSON, autenticación por tokens, códigos de estado y pruebas.",
           uses: ["HTTP / JSON", "auth por tokens", "integraciones"]
+        },
+        {
+          name: "Análisis de datos",
+          core: true,
+          desc: "Limpieza, exploración, transformación y lectura de conjuntos de datos con Python y SQL para generar reportes y métricas claras.",
+          uses: ["limpieza y ETL", "métricas y KPIs", "Python + SQL"]
+        },
+        {
+          name: "Pandas / NumPy",
+          core: true,
+          desc: "Manipulación tabular de datos, cruces entre CSV, JSON y bases SQL, agregaciones y cálculo numérico en Python.",
+          uses: ["DataFrames", "agregaciones", "procesamiento CSV/SQL"]
         },
         {
           name: "n8n",
